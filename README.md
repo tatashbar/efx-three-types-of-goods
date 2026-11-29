@@ -1,5 +1,7 @@
 # EFX allocations for three types of goods: exact certificates (v1)
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24639718 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24639719 .
+
 ## What this repository contains
 
 | Path | Content |
