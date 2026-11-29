@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{EFX allocations for three types of goods:\\ exact certificates for four agents up to 15 goods,\\
+five agents up to 12 goods and six agents up to 10 goods}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1, 28 November 2026.}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={EFX allocations for three types of goods: exact certificates for four agents up to 15 goods, five agents up to 12 goods and six agents up to 10 goods}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Whether an allocation of indivisible goods that is envy-free up to any good (EFX) always exists for
+additive valuations is open for four or more agents. A natural restricted case, posed by Gorantla,
+Marwaha and Velusamy and again by Davidiuk, Dementiev, Ignatiev and Sagunov, is the one in which the
+goods come in three types, all copies of a type being identical for every agent. We report a
+computer-assisted result for fixed sizes: for four agents and at most 15 goods, for five agents and
+at most 12 goods, and for six agents and at most 10 goods, of at most three types, an EFX allocation
+exists for every profile of nonnegative real additive valuations, in the strong form in which any good
+of the envied bundle may be removed. The proof is a set of 186 certificates, one for each number of
+agents and each way of splitting the goods into three types, produced by an exact branch-and-bound procedure over products of polyhedral cones and
+accepted by two checkers that share no code, use different methods and work in exact integer
+arithmetic. The same procedure, applied to chores, finds the counterexample of He and Tao without
+being given it. We do not prove existence for arbitrary numbers of goods; we describe what a proof
+would need and where a counterexample would have to lie. The result is certified by exact arithmetic
+and re-verified by an independently written program; it has not yet been peer reviewed.
+\end{abstract}
+
+\section{The question}
+
+There are $n$ agents and a finite set of indivisible goods. Agent $i$ has an additive valuation
+$v_i\ge 0$. An allocation is a partition $(X_1,\dots,X_n)$ of all the goods. It is \emph{EFX} in the
+strong form (often written EFX$_0$) if
+\[
+  v_i(X_i)\ \ge\ v_i(X_j)-v_i(g)\qquad\text{for all } i\ne j \text{ and every good } g\in X_j ,
+\]
+including goods that agent $i$ values at zero. EFX allocations exist for two agents and for identical
+valuations \cite{PR20}, for three additive agents \cite{CGM24}, whenever there are at most $n+3$ goods
+\cite{Mah24}, and whenever the agents have at most three distinct valuation functions \cite{HV25}.
+For four additive agents existence is known up to nine goods, by solver certificates \cite{AFM26}.
+For submodular valuations and for additive chores EFX allocations need not exist
+\cite{AMM26,HT26}. For additive goods and four or more agents the question is open.
+
+\paragraph{Types of goods.} Suppose the goods come in $k$ types, with $m_t$ identical copies of type
+$t$: every agent assigns the same value to all copies of a type. Gorantla, Marwaha and Velusamy
+\cite{GMV23} proved that EFX allocations exist for $k\le 2$ and any number of agents, and list the
+case $k\ge 3$ with additive valuations as open. Davidiuk, Dementiev, Ignatiev and Sagunov
+\cite{DDIS26} strengthened the two-type result to EFX with Pareto optimality for positive values and
+ask, as an open question, whether EFX allocations (and, separately, EFX and Pareto-optimal
+allocations) exist for three types of goods. This note concerns EFX existence only; we say nothing
+about Pareto optimality.
+
+\section{The result}
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let the goods be of at most three types, all copies of a type being identical for every agent, and
+let the valuations be additive with arbitrary nonnegative real values (zeros, ties and identical
+agents allowed).
+\begin{enumerate}
+\item For four agents and at most $15$ goods there is a complete EFX allocation in the strong form.
+\item For five agents and at most $12$ goods there is a complete EFX allocation in the strong form.
+\item For six agents and at most $10$ goods there is a complete EFX allocation in the strong form.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Status and domain.} The statement is a theorem for \emph{fixed sizes}: for each number of
+agents and each multiplicity vector $(m_1,m_2,m_3)$ in the stated range it holds for all profiles of
+nonnegative real valuations. It is \emph{certified by exact arithmetic}: for each of the
+$102+53+31=186$ pairs of a number of agents and a multiplicity vector $m_1\ge m_2\ge m_3\ge 1$ in the
+range (four agents and 3 to 15 goods, five agents and 3 to 12 goods, six agents and 3 to 10 goods)
+there is a certificate (Section~\ref{sec:cert}) accepted by two programs that share no code and use
+different methods. It is not checked in a proof assistant, and it is not a theorem for arbitrary
+numbers of goods.
+
+The remaining instances reduce to these. With one or two goods, give each good to a different agent:
+a bundle of one good is not envied once that good is removed. An instance with at least three goods
+and only one or two types has a type with at least two copies; calling some of these copies a new
+type with the same values (twice, if there is only one type) gives an instance with three nonempty
+types and the same goods, and the certificates hold for all profiles, in particular for those in which
+two or three types have equal values.
+
+\paragraph{Relation to known results.} Theorem~\ref{thm:main} uses no outside result: every size in
+it has its own certificates. Part of the range was known in greater generality. For four agents and
+at most nine goods, existence for all additive instances, not only for three types, is the theorem of
+Alkassar, Fouz and Mehlhorn \cite{AFM26} (a preprint; solver certificates without proof objects). For
+$n$ agents and at most $n+3$ goods, hence for five agents up to eight goods and six agents up to nine,
+it is Mahara's theorem \cite{Mah24}, which holds for general valuations. We have not verified these
+results; for those sizes our certificates are a separate verification of the three-type case. Not
+covered by them, as far as we know: four agents with 10 to 15 goods, five agents with 9 to 12 goods,
+and six agents with 10 goods.
+
+\section{Method}
+
+\paragraph{Type counts.} Since copies of a type are interchangeable for every agent, a bundle is a
+vector of counts $x\in\Z^3_{\ge 0}$ and an allocation is an $n\times 3$ matrix of counts with column
+sums $m=(m_1,m_2,m_3)$. For four agents there are $\prod_t\binom{m_t+3}{3}$ such allocations
+($14{,}000$ for $m=(4,3,3)$) instead of $4^{m_1+m_2+m_3}$ assignments of labelled goods. Agent $i$ is
+a vector $v_i\in\R^3_{\ge 0}$ of per-copy values, and $v_i(x)=v_i\cdot x$.
+
+\paragraph{Linearity.} Removing a copy of type $t$ from $X_j$ lowers its value for agent $i$ by
+$v_{it}$ whichever copy is removed. Hence $X$ is EFX in the strong form if and only if
+\begin{equation}\label{eq:cond}
+  v_i\cdot\bigl(X_i-X_j+e_t\bigr)\ \ge\ 0\qquad\text{for all } i\ne j \text{ and every type } t
+  \text{ with } X_{jt}>0 .
+\end{equation}
+For a fixed allocation these are homogeneous linear inequalities with integer coefficients, each in
+the values of a single agent. So the set of profiles at which $X$ is EFX is a product of $n$ closed
+polyhedral cones in $\R^3$, one for each agent.
+
+\paragraph{Boxes and leaves.} A \emph{box} is a product $R_1\times\dots\times R_n$ of closed
+polyhedral cones $R_i\subseteq\R^3_{\ge 0}$, each given by its extreme rays, which are integer
+vectors. An allocation $X$ \emph{certifies} the box if every condition \eqref{eq:cond} of agent $i$
+holds at every extreme ray of $R_i$, for all $i$. A linear form that is nonnegative on the generators
+of a cone is nonnegative on the cone, so $X$ is then EFX at every profile of the box.
+
+\paragraph{The procedure.} Start with the box in which every $R_i$ is the whole orthant. For a box,
+search for a certifying allocation (a depth-first search over the bundles of the agents, using the
+conditions at all extreme rays). If one exists, the box becomes a leaf. Otherwise let $c_i$ be the
+sum of the extreme rays of $R_i$, an integer vector in the interior of $R_i$ (every cone of a box has
+nonempty interior: this is true for the orthant, and a proper cut keeps it true), and decide by exhaustive
+search whether the integer instance $(c_1,\dots,c_n)$ has an EFX allocation. If it has none, it is a
+counterexample, and the procedure stops and reports it. If it has one, say $X^0$, then, since $X^0$
+does not certify the box, some condition $v_i\cdot d\ge 0$ of $X^0$ fails at an extreme ray of $R_i$
+while it holds at $c_i$; the plane $v_i\cdot d=0$ therefore cuts $R_i$ properly, and the box is
+replaced by the two boxes in which $R_i$ is replaced by $R_i\cap\{v\cdot d\ge 0\}$ and
+$R_i\cap\{v\cdot d\le 0\}$. The two closed halves cover $R_i$, so the leaves always cover the whole
+domain, including its boundaries: profiles with zeros, with ties, and with identical or proportional
+agents lie in some leaf like any other profile.
+
+\paragraph{Termination.} Every splitting plane has a normal of the form $x-y+e_t$ with $x,y$ bundles,
+a finite set. After a cone has been split by a plane all its rays lie on one closed side, so along a
+branch a cone is never split twice by the same plane. The depth is therefore bounded and the
+procedure ends, either with a full tree of leaves or with a counterexample. It is a decision
+procedure for each number of agents and each multiplicity vector. All arithmetic is in integers.
+
+\section{Certificates and their verification}\label{sec:cert}
+
+A certificate for $(n,m)$ is the binary tree produced by the procedure: an inner node records an
+agent and an integer vector $d$, a leaf records an allocation. The search program is not trusted;
+only its output is, and it is checked by two programs that share no code with the search or with
+each other and use different methods, both using only the Python standard library and exact
+integers.
+
+\begin{itemize}
+\item \emph{Checker 1 (extreme rays).} Regions are rebuilt from the splits as lists of half-spaces,
+starting from the orthant. At a leaf the allocation is checked to be complete, and every condition
+\eqref{eq:cond} is checked to be nonnegative on the region by computing the extreme rays of the cone
+as cross products of pairs of constraint normals that satisfy all constraints.
+\item \emph{Checker 2 (nonnegative combinations).} Regions are again lists of integer normals. At a
+leaf, each condition vector $X_i-X_j+e_t$ is exhibited as a nonnegative combination of at most three
+normals of agent $i$'s region, by exact Cramer's rule. No extreme rays and no assumption on the
+dimension of the region are used. The search over triples is complete, by Farkas' lemma and
+Carath\'eodory's theorem, so this checker rejects only when the condition really fails somewhere on
+the region.
+\end{itemize}
+Both accept all 186 certificates. Table~\ref{tab:cert} gives the sizes. In total the certificates
+have $8{,}446{,}426$ leaves and $223{,}144{,}510$ conditions. Fourteen of the trees are a single leaf:
+the thirteen with at most as many goods as agents, where everybody receives at most one good, and
+$m=(4,4,4)$ for four agents, where everybody receives one good of each type. As a test of the reading
+of the certificate format, not as part of the proof, $81{,}300$ rational profiles (many placed on
+splitting planes, with zeros, with identical agents, with agents who value nothing, and with equal
+types) were located in the trees of 107 of the certificates, and at every leaf reached the allocation
+was expanded into individual goods and checked good by good: all pass. On 40 single alterations of the
+$(4,3,3)$ certificate for four agents Checker~2 rejects 37; the other three are still valid
+certificates, and Checker~1 agrees on them.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{four agents} & \multicolumn{2}{c}{five agents} & \multicolumn{2}{c}{six agents}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+goods & vectors & leaves & largest tree & leaves & largest tree & leaves & largest tree\\
+\midrule
+3 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+4 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+5 & 2 & 86 & 63 & 2 & 1 & 2 & 1\\
+6 & 3 & 888 & 546 & 490 & 293 & 3 & 1\\
+7 & 4 & 2{,}933 & 1{,}779 & 7{,}325 & 5{,}011 & 1{,}992 & 1{,}013\\
+8 & 5 & 9{,}088 & 3{,}501 & 24{,}853 & 11{,}534 & 54{,}659 & 34{,}861\\
+9 & 7 & 38{,}134 & 11{,}960 & 88{,}646 & 33{,}834 & 214{,}489 & 70{,}284\\
+10 & 8 & 62{,}747 & 15{,}133 & 194{,}695 & 53{,}229 & 672{,}698 & 290{,}070\\
+11 & 10 & 139{,}976 & 21{,}459 & 659{,}018 & 150{,}288 &  & \\
+12 & 12 & 322{,}765 & 52{,}908 & 1{,}492{,}300 & 234{,}844 &  & \\
+13 & 14 & 739{,}487 & 89{,}498 &  &  &  & \\
+14 & 16 & 1{,}314{,}019 & 149{,}351 &  &  &  & \\
+15 & 19 & 2{,}405{,}125 & 333{,}758 &  &  &  & \\
+\midrule
+\multicolumn{2}{l}{certificates} & 102 & & 53 & & 31 & \\
+\multicolumn{2}{l}{leaves in total} & 5{,}035{,}250 & & 2{,}467{,}331 & & 943{,}845 & \\
+\bottomrule
+\end{tabular}
+\caption{The 186 certificates by number of goods. ``Vectors'' is the number of ways of writing the
+number of goods as $m_1\ge m_2\ge m_3\ge 1$; it does not depend on the number of agents. ``Leaves'' is
+the total over these vectors, ``largest tree'' the largest single certificate. All certificates are
+accepted by both checkers.}\label{tab:cert}
+\end{table}
+
+Each search ran on one processor core and took between a few seconds and 53 minutes, about thirteen
+hours of processor time in total; checking all certificates with Checker~2 took about seventy minutes
+on one core of a machine that was running other jobs. The slowest search was $m=(5,5,5)$ with four
+agents, which also has the largest tree ($333{,}758$ leaves).
+
+\section{Validation on chores}
+
+For chores (costs instead of values) the EFX conditions are again linear in each agent's own costs,
+and the same procedure applies. He and Tao \cite{HT26} gave an instance with four agents and thirteen
+chores of three types, with multiplicities $(3,5,5)$ and costs $(20,1,7)$ for two agents and
+$(20,7,1)$ for the other two, that has no EFX allocation. Run on four agents and multiplicities
+$(3,5,5)$ without being given this instance, the procedure stops after $99{,}433$ boxes at the integer
+profile $(20,1,7),(20,1,7),(20,7,1),(20,7,1)$ and reports that it has no EFX allocation; an
+independent enumeration of all $62{,}720$ type-count allocations confirms this, each with a named
+violated condition. So the procedure can find a counterexample of this shape, and its negative
+answers for goods carry information. A search over small integer values would not have found it in
+the following family. Take costs $(r,1,q)$ for two agents and $(r,q,1)$ for the other two, with multiplicities
+$(a,s,s)$, $a\in\{2,3,4\}$, $s\in\{3,4,5,6\}$, and integers $2\le q\le 12$, $1\le r\le 40$: of these
+$5{,}280$ instances, each decided by exhaustive search, $32$ have no EFX allocation, $21$ with
+multiplicities $(3,5,5)$ and $11$ with $(3,6,6)$; in all of them $r\ge 20$, and the one with the
+smallest $r$ is the instance of He and Tao ($q=7$, $r=20$). The script and its output are in the
+verification folder.
+
+\section{What a proof for all sizes would need, and where a counterexample would lie}
+
+\paragraph{No uniform rule was found.} The trees grow quickly with the number of goods: for four
+agents the largest tree has $15{,}133$ leaves at ten goods and $333{,}758$ at fifteen
+(Table~\ref{tab:cert}). Giving every agent the same
+number of copies of each type and distributing the remainder does not work in general: when every
+bundle contains every type, the conditions read $v_i\cdot(Y_j-Y_i)\le\min_t v_{it}$ for the deviations
+$Y_i$ from the common part, and for a single extra good of type~1 this fails as soon as another agent
+does not have type~1 among her least valued types.
+
+\paragraph{Two regimes.} When the values of the three types are within a bounded ratio of each
+other and every type has many copies, one can look for allocations of the form common part plus
+bounded integer deviations, with column sums congruent to $m$ modulo $n$; for these the common part
+cancels. If such allocations suffice, one certificate per residue class would cover all sufficiently
+large multiplicity vectors in that class for bounded-ratio profiles. This is a working hypothesis
+and work in progress; nothing of it is claimed here. When one type is worth more to an agent than all
+copies of another type, exchanges of a few goods cannot repair envy, and EFX is obtained instead
+through the supports of the bundles (a bundle consisting only of dear goods may be envied by a whole
+dear good, since the good that is removed is itself dear). The shape of these allocations depends on
+the multiplicities, and we have no argument that covers this regime for all sizes.
+
+\paragraph{Where a counterexample would lie.} The instance of He and Tao lies in the second regime
+(the dear chore costs more than all five cheapest chores together). It has four agents but only two
+distinct cost vectors, and for goods this cannot happen: by the theorem of Prakash~HV, Ghosal, Nimbhorkar and
+Varma \cite{HV25}, EFX allocations exist whenever the agents have at most three distinct additive
+valuations. A four-agent counterexample for goods would therefore need four pairwise non-proportional
+agents. The set of profiles without an EFX allocation is open, so if it is nonempty it contains such
+profiles. At the sizes of Theorem~\ref{thm:main} the verified certificates show that there is no
+counterexample. A counterexample with three types of goods would refute
+the EFX conjecture for additive valuations; a proof for three types would be a narrower result.
+
+\section{What is not established}
+
+\begin{itemize}
+\item Existence for all multiplicity vectors, even for four agents and three types.
+\item Anything about EFX together with Pareto optimality.
+\item A proof in a proof assistant. The trust base is the two checkers (a few hundred lines of Python
+each) and the argument of Section~\ref{sec:cert}.
+\item Novelty beyond a bounded search. We found no statement covering three types of goods beyond
+nine goods for four agents, or beyond $n+3$ goods for five or six agents, in the papers cited here, in the
+public proof repositories we know of, or by searching code hosting sites for the relevant phrases
+and arXiv numbers. Papers citing \cite{GMV23} or \cite{DDIS26} were not searched systematically.
+\item Peer review. The mathematics of the method was checked by an independent AI-assisted reading,
+step by step, and all certificates were re-verified by an independently written program; the results
+have not yet been peer reviewed.
+\end{itemize}
+
+\paragraph{Reproducibility.} The certificates, both checkers, the search program and a manifest
+with hashes accompany this note; the commands and expected outputs are in the README of the
+verification folder.
+
+\section*{How this work was carried out}
+
+This work was carried out by the author with extensive
+use of the AI system Claude (Anthropic), under the author's direction and step-by-step guidance. The
+author chose the problem, directed the work at each stage, decided which results to pursue, set the
+standards of verification, and required independent re-derivations, exact computations and
+adversarial readings before a claim was kept. Under that direction the AI system was used to derive
+and check proofs, to write the programs, to run the computations and to draft the text. For ideation and for checks the author uses
+Anthropic's Claude models and his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}. The author is responsible for the content
+and for any errors. The results have not yet been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{AMM26} H.~Akrami, S.~Mackenzie, A.~Mayorov, K.~Mehlhorn, S.~Srinivas, M.~Suzuki and
+C.~Weidenbach, EFX need not exist, arXiv:2604.18216v4, 2026.
+\bibitem{AFM26} E.~Alkassar, M.~Fouz and K.~Mehlhorn, Complete EFX allocations exist for four additive
+agents and up to nine goods, arXiv:2608.08590v1, 2026.
+\bibitem{CGM24} B.~R.~Chaudhury, J.~Garg and K.~Mehlhorn, EFX exists for three agents, \emph{Journal of
+the ACM} 71(1), 2024.
+\bibitem{DDIS26} V.~Davidiuk, Y.~Dementiev, A.~Ignatiev and D.~Sagunov, EFX and PO allocation exists for
+two types of goods, arXiv:2601.03438v1, 2026 (accepted at AAAI 2026).
+\bibitem{GMV23} P.~Gorantla, K.~Marwaha and S.~Velusamy, Fair allocation of a multiset of indivisible
+items, \emph{Proc.\ SODA 2023}, 304--331; arXiv:2202.05186.
+\bibitem{HT26} W.~He and B.~Tao, EFX for additive chores: nonexistence, Pareto incompatibility, and
+bi-valued existence, arXiv:2606.08872v2, 2026.
+\bibitem{HV25} Vishwa~Prakash~HV, P.~Ghosal, P.~Nimbhorkar and N.~Varma, EFX exists for three types of
+agents, \emph{Proc.\ EC 2025}, 101--128; arXiv:2410.13580.
+\bibitem{Mah24} R.~Mahara, Extension of additive valuations to general valuations on the existence of
+EFX, \emph{Mathematics of Operations Research} 49(2), 2024, 1263--1277; arXiv:2107.09901.
+\bibitem{PR20} B.~Plaut and T.~Roughgarden, Almost envy-freeness with general valuations, \emph{SIAM
+Journal on Discrete Mathematics} 34(2), 2020, 1039--1068.
+\end{thebibliography}
+\end{document}
