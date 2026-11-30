@@ -1,12 +1,14 @@
-# EFX allocations for three types of goods: exact certificates (v1)
+# EFX allocations for three types of goods: exact certificates (v1.1)
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24639718 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24639719 .
+
+Version 1.1 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
 ## What this repository contains
 
 | Path | Content |
 |---|---|
-| `paper/efx_three_types.pdf` | the note (6 pages), version v1, 28 November 2026 |
+| `paper/efx_three_types.pdf` | the note (6 pages), version v1.1, 30 November 2026 |
 | `paper/efx_three_types.tex` | its LaTeX source; build with `pdflatex efx_three_types.tex` run twice |
 | `verification/` | 186 certificates (gzip-compressed JSON), two checkers that share no code, the search program, a manifest with hashes, and a README with one command per claim |
 | `LICENSE` | CC BY 4.0 for the note and the certificates, MIT for the programs |
@@ -51,20 +53,17 @@ be removed) for
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the
-author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
 decided which results to pursue, set the standards of verification, and required independent re-derivations,
 exact computations and adversarial readings before a claim was kept. Under that direction the AI system was
-used to derive and check proofs, to write the programs, to run the computations and to draft the text. For ideation and for checks the author
-uses Anthropic's Claude models and his own tool, Economic Modeling Studio ("The Studio"),
-https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the content and for any
+used to derive and check proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any
 errors. The results have not yet been peer reviewed.
 
 ## How to cite
 
 Tohid Atashbar, "EFX allocations for three types of goods: exact certificates for four agents up to
-15 goods, five agents up to 12 goods and six agents up to 10 goods", version v1, 28 November 2026.
-(DOI to be added after the archived release.)
+15 goods, five agents up to 12 goods and six agents up to 10 goods", version v1.1, 30 November 2026.
+https://doi.org/10.5281/zenodo.24639718
 
 ## Licence
 
