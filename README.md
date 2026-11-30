@@ -1,6 +1,6 @@
 # EFX allocations for three types of goods: exact certificates (v1.1)
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24639718 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24639719 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24639718 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24671958 . Version 1.0: https://doi.org/10.5281/zenodo.24639719 .
 
 Version 1.1 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
