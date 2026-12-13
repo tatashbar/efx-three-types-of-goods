@@ -54,7 +54,7 @@ be removed) for
 The work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage,
 decided which results to pursue and set the standards of verification: a claim was kept only after it had been
 checked a second time and confirmed by exact computation. Under that direction the AI system was
-used to derive and check proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any
+used to derive and check proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to separate AI-assisted checks of the arguments, with corrections where needed. The author is responsible for the content and for any
 errors. The results have not yet been peer reviewed.
 
 ## How to cite
