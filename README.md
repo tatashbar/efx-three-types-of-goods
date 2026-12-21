@@ -59,9 +59,7 @@ errors. The results have not yet been peer reviewed.
 
 ## How to cite
 
-Tohid Atashbar, "EFX allocations for three types of goods: exact certificates for four agents up to
-15 goods, five agents up to 12 goods and six agents up to 10 goods", version v1.1, 30 November 2026.
-https://doi.org/10.5281/zenodo.24639718
+Atashbar, T. (2026). *EFX allocations for three types of goods: exact certificates.* Version 1.1, 30 November 2026. https://doi.org/10.5281/zenodo.24639718 (all versions); https://github.com/tatashbar/efx-three-types-of-goods.
 
 ## Licence
 
